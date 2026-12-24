@@ -1,0 +1,3 @@
+import { NextResponse } from "next/server";
+import { chapters, topicNotes } from "@/lib/data/curriculum";
+export async function GET(request: Request) { const query = new URL(request.url).searchParams.get("q")?.trim().toLowerCase() ?? ""; const matches = chapters.flatMap(chapter => chapter.topics.map(topic => ({ chapter, topic }))).filter(({ chapter, topic }) => !query || `${chapter.name} ${topic} ${chapter.subject} class ${chapter.class}`.toLowerCase().includes(query)); return NextResponse.json({ results: matches.map(({ chapter, topic }) => ({ chapter: chapter.name, subject: chapter.subject, class: chapter.class, topic, ...topicNotes[topic], reference: `Gagan study guide · Class ${chapter.class} ${chapter.subject} · ${chapter.name}` })) }); }

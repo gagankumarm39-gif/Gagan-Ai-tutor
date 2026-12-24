@@ -1,0 +1,23 @@
+export type Chapter = { id: string; subject: "Physics" | "Chemistry" | "Biology"; class: 11 | 12; name: string; topics: string[]; progress: number };
+export const chapters: Chapter[] = [
+  { id: "p11-motion", subject: "Physics", class: 11, name: "Motion in a Straight Line", topics: ["Position and displacement", "Average and instantaneous velocity", "Acceleration", "Kinematic equations"], progress: 72 },
+  { id: "p11-laws", subject: "Physics", class: 11, name: "Laws of Motion", topics: ["Newton's laws", "Free body diagrams", "Friction", "Circular motion"], progress: 34 },
+  { id: "p12-electricity", subject: "Physics", class: 12, name: "Electric Charges & Fields", topics: ["Coulomb's law", "Electric field", "Electric dipole", "Gauss's law"], progress: 18 },
+  { id: "c11-bonding", subject: "Chemistry", class: 11, name: "Chemical Bonding", topics: ["Lewis structures", "VSEPR theory", "Hybridisation", "Molecular orbital theory"], progress: 58 },
+  { id: "c12-solutions", subject: "Chemistry", class: 12, name: "Solutions", topics: ["Concentration terms", "Raoult's law", "Colligative properties", "Abnormal molar mass"], progress: 9 },
+  { id: "b11-cell", subject: "Biology", class: 11, name: "Cell: The Unit of Life", topics: ["Cell theory", "Prokaryotic cells", "Eukaryotic cells", "Cell organelles"], progress: 81 },
+  { id: "b11-photosynthesis", subject: "Biology", class: 11, name: "Photosynthesis in Higher Plants", topics: ["Photosynthesis", "Chloroplast", "Light reaction", "Calvin cycle"], progress: 0 },
+  { id: "b12-genetics", subject: "Biology", class: 12, name: "Principles of Inheritance", topics: ["Mendel's laws", "Test cross", "Linkage", "Sex determination"], progress: 26 },
+  { id: "b12-molecular", subject: "Biology", class: 12, name: "Molecular Basis of Inheritance", topics: ["DNA structure", "Replication", "Transcription", "Genetic code"], progress: 0 },
+];
+export const subjectColor = { Physics: "#a78bfa", Chemistry: "#f6b66f", Biology: "#72d6b1" };
+export const topicNotes: Record<string, { definition: string; key: string; tip: string }> = {
+  "Newton's laws": { definition: "Newton's laws connect the net external force on an object to its motion.", key: "ΣF = ma; always draw a free body diagram before resolving forces.", tip: "Action–reaction pairs act on different bodies, so they never cancel on one body's FBD." },
+  "Electric field": { definition: "The electric field at a point is the force experienced per unit positive test charge placed there.", key: "E = F/q₀; for a point charge, E = kQ/r² along the radial direction.", tip: "Field direction is defined for a positive test charge; it points away from +Q and toward −Q." },
+  "Cell organelles": { definition: "Organelles are specialised structures in a cell that perform distinct cellular functions.", key: "Ribosome → protein synthesis; mitochondrion → aerobic ATP production; Golgi → processing and packaging.", tip: "NCERT describes mitochondria and chloroplasts as semiautonomous because they contain DNA and ribosomes." },
+  "DNA structure": { definition: "DNA is a double helix of antiparallel polynucleotide chains with complementary base pairing.", key: "A pairs with T (2 H bonds); G pairs with C (3 H bonds).", tip: "Count hydrogen bonds by pairs: 2 × AT pairs + 3 × GC pairs." },
+  Photosynthesis: { definition: "Photosynthesis converts light energy into chemical energy as green plants synthesise carbohydrates from carbon dioxide and water.", key: "Light reactions on thylakoid membranes make ATP and NADPH; the Calvin cycle in the stroma fixes carbon.", tip: "Oxygen released during photosynthesis comes from water during photolysis, not from carbon dioxide." },
+  Chloroplast: { definition: "Chloroplasts are plastids containing chlorophyll and the membrane systems that support photosynthesis.", key: "Thylakoid membranes form grana; the surrounding fluid matrix is the stroma.", tip: "Keep the sites distinct: light-dependent reactions occur on thylakoid membranes, while carbon fixation occurs in the stroma." },
+  "Light reaction": { definition: "The light-dependent reactions use absorbed light to transfer electrons and produce ATP and NADPH.", key: "Photolysis of water supplies electrons and protons and releases oxygen.", tip: "The oxygen evolved is derived from water; remember this for isotope-tracing questions." },
+  "Calvin cycle": { definition: "The Calvin cycle fixes carbon dioxide into organic molecules using ATP and NADPH from the light reactions.", key: "In C₃ plants, Rubisco catalyses CO₂ fixation to RuBP, producing 3-phosphoglycerate.", tip: "The Calvin cycle takes place in the chloroplast stroma and does not directly require photons." },
+};
